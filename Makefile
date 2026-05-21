@@ -1,7 +1,10 @@
-.PHONY: install test lint clean build run
+.PHONY: install check-manifests test lint clean build run
 
 install:
 	uv sync
+
+check-manifests:
+	uv lock --check || (echo "Generated dependency manifests are stale. Run 'uv lock' and commit the updated uv.lock." && exit 1)
 
 test:
 	pytest --cov=src tests/ -v
